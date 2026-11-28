@@ -172,7 +172,7 @@ a:hover {
 }
 
 .topo-interno {
-  padding-block: 1.1rem;
+  padding-block: 0.35rem;
 }
 
 .marca {
@@ -203,18 +203,43 @@ a.marca:focus-visible {
 }
 
 .hero {
-  padding-block: clamp(3.25rem, 8vw, 6.25rem) clamp(3rem, 6vw, 5rem);
+  padding-block: 0.75rem 2.75rem;
+}
+
+.hero-grade {
+  display: grid;
+  grid-template-areas:
+    "texto"
+    "form"
+    "extra";
+  gap: 1rem 2.5rem;
+  align-items: start;
+}
+
+.hero-texto {
+  grid-area: texto;
+}
+
+.hero .formulario {
+  grid-area: form;
+  margin-top: 0;
+}
+
+.hero-extra {
+  grid-area: extra;
 }
 
 .kicker {
-  margin-bottom: 1rem;
+  margin-bottom: 0.4rem;
   color: var(--accent);
   font-weight: 600;
 }
 
 .hero h1 {
-  max-width: 12em;
-  margin-bottom: 1.35rem;
+  max-width: 11em;
+  margin-bottom: 0;
+  font-size: 1.85rem;
+  line-height: 1.08;
 }
 
 .lead {
@@ -222,8 +247,8 @@ a.marca:focus-visible {
   font-size: 1.125rem;
 }
 
-.acoes {
-  margin-top: 2rem;
+.retomada {
+  margin-top: 1.25rem;
 }
 
 .nota {
@@ -238,7 +263,7 @@ a.marca:focus-visible {
   justify-content: center;
   width: 100%;
   min-height: 48px;
-  padding: 0.8rem 1.3rem;
+  padding: 0.7rem 1rem;
   border: 0;
   background: var(--accent);
   color: var(--on-accent);
@@ -355,8 +380,8 @@ a.acao:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.4rem;
-  margin-bottom: 1.15rem;
+  gap: 0.25rem;
+  margin-bottom: 0.7rem;
 }
 
 .campo label {
@@ -365,7 +390,7 @@ a.acao:focus-visible {
 
 .campo input {
   width: 100%;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--input-line);
   border-radius: 0;
@@ -520,7 +545,51 @@ a.acao:focus-visible {
 }
 
 #auditoria {
-  scroll-margin-top: 1.25rem;
+  scroll-margin-top: 0.5rem;
+}
+
+@media (max-width: 480px) {
+  .envoltorio {
+    width: min(70rem, calc(100% - 1.5rem));
+  }
+
+  .hero-grade {
+    gap: 0.7rem;
+  }
+
+  .acao {
+    padding-inline: 0.6rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 1.75rem 4rem;
+  }
+
+  .hero-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+    grid-template-areas:
+      "texto form"
+      "extra form";
+    column-gap: 3.5rem;
+    row-gap: 1.25rem;
+    align-items: start;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 4vw, 4.15rem);
+  }
+
+  .kicker {
+    margin-bottom: 0.75rem;
+  }
 }
 
 @media (min-width: 768px) {

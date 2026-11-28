@@ -25,22 +25,61 @@
       <!-- [NOME DA AGÊNCIA]: nome ainda não definido. -->
       <a class="marca marcador" href="auditoria-aeo.html">[NOME DA AGÊNCIA]</a>
       <nav aria-label="Principal">
-        <a href="#auditoria">Pedir auditoria</a>
+        <a href="#auditoria">Quero minha auditoria gratuita</a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <section class="hero" aria-labelledby="titulo">
-      <div class="envoltorio">
-        <p class="kicker">Auditoria de AEO</p>
-        <h1 id="titulo">Quando alguém pergunta a uma IA, a sua empresa entra na resposta?</h1>
-        <p class="lead">A auditoria mostra como a marca aparece hoje no ChatGPT, no Gemini, no Perplexity, no Claude, nos AI Overviews do Google e em agentes de IA. O material descreve o que essas respostas dizem. A auditoria não garante menção nem posição.</p>
-        <div class="acoes">
-          <a class="acao" href="#auditoria">Pedir auditoria gratuita</a>
+    <section class="hero" id="auditoria" aria-labelledby="titulo">
+      <div class="envoltorio hero-grade">
+        <div class="hero-texto">
+          <p class="kicker">Auditoria de AEO</p>
+          <h1 id="titulo">Quando alguém pergunta a uma IA, a sua empresa entra na resposta?</h1>
         </div>
-        <!-- [VAGAS: a confirmar]: onde entraria o número de vagas gratuitas. -->
-        <p class="nota">A auditoria desta página é gratuita. <span class="marcador">[VAGAS: a confirmar]</span></p>
+        <form
+          class="formulario"
+          name="auditoria-aeo"
+          method="POST"
+          action="/obrigado"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          aria-label="Quero minha auditoria gratuita"
+        >
+          <input type="hidden" name="form-name" value="auditoria-aeo">
+          <p hidden>
+            <label>Não preencha este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="email-ajuda">
+            <p class="ajuda" id="email-ajuda">A auditoria volta neste endereço.</p>
+          </div>
+          <div class="campo">
+            <label for="site">Site da empresa</label>
+            <input
+              id="site"
+              name="site"
+              type="text"
+              required
+              inputmode="url"
+              autocomplete="url"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="empresa.com.br"
+              title="Informe o domínio ou o endereço completo. O https é opcional."
+              pattern="^\s*(?:[Hh][Tt][Tt][Pp][Ss]?:\/\/)?[^\s\/]+\.[^\s\/]+(?:\/[^\s]*)?\s*$"
+              aria-describedby="site-ajuda"
+            >
+            <p class="ajuda" id="site-ajuda">Pode ser só o domínio, sem https.</p>
+          </div>
+          <button class="acao" type="submit">Quero minha auditoria gratuita</button>
+        </form>
+        <div class="hero-extra">
+          <p class="lead">A auditoria mostra como a marca aparece hoje no ChatGPT, no Gemini, no Perplexity, no Claude, nos AI Overviews do Google e em agentes de IA. O material descreve o que essas respostas dizem. A auditoria não garante menção nem posição.</p>
+          <!-- [VAGAS: a confirmar]: onde entraria o número de vagas gratuitas. -->
+          <p class="nota">A auditoria desta página é gratuita. <span class="marcador">[VAGAS: a confirmar]</span></p>
+        </div>
       </div>
     </section>
 
@@ -135,7 +174,7 @@
       </div>
     </section>
 
-    <section class="bloco" id="auditoria" aria-labelledby="pedido-titulo">
+    <section class="bloco" id="pedido" aria-labelledby="pedido-titulo">
       <div class="envoltorio pedido">
         <div>
           <p class="indice" aria-hidden="true">05</p>
@@ -146,44 +185,7 @@
             10 vagas pelo X, 10 pelo LinkedIn, entrega em até 24 horas.
           -->
           <p class="prosa">Informe o e-mail de retorno e o site. Disponibilidade e prazo seguem em aberto: <span class="marcador">[VAGAS: a confirmar]</span> <span class="marcador">[PRAZO DE ENTREGA: a confirmar]</span></p>
-          <form
-            class="formulario"
-            name="auditoria-aeo"
-            method="POST"
-            action="/obrigado"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
-            aria-labelledby="pedido-titulo"
-          >
-            <input type="hidden" name="form-name" value="auditoria-aeo">
-            <p hidden>
-              <label>Não preencha este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
-            </p>
-            <div class="campo">
-              <label for="email">E-mail</label>
-              <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="email-ajuda">
-              <p class="ajuda" id="email-ajuda">A auditoria volta neste endereço.</p>
-            </div>
-            <div class="campo">
-              <label for="site">Site da empresa</label>
-              <input
-                id="site"
-                name="site"
-                type="text"
-                required
-                inputmode="url"
-                autocomplete="url"
-                autocapitalize="off"
-                spellcheck="false"
-                placeholder="empresa.com.br"
-                title="Informe o domínio ou o endereço completo. O https é opcional."
-                pattern="^\s*(?:[Hh][Tt][Tt][Pp][Ss]?:\/\/)?[^\s\/]+\.[^\s\/]+(?:\/[^\s]*)?\s*$"
-                aria-describedby="site-ajuda"
-              >
-              <p class="ajuda" id="site-ajuda">Pode ser só o domínio, sem https.</p>
-            </div>
-            <button class="acao" type="submit">Pedir auditoria gratuita</button>
-          </form>
+          <p class="retomada"><a class="acao" href="#auditoria">Quero minha auditoria gratuita</a></p>
         </div>
 
         <div>
@@ -228,7 +230,7 @@
         <p class="marca marcador">[NOME DA AGÊNCIA]</p>
         <p>Auditorias de AEO por Carlos Eduardo Miranda. Para empresas no Brasil.</p>
       </div>
-      <a href="#auditoria">Pedir auditoria</a>
+      <a href="#auditoria">Quero minha auditoria gratuita</a>
     </div>
   </footer>
 </body>
