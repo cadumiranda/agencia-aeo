@@ -577,6 +577,15 @@ a.acao:focus-visible {
   .hero h1 {
     font-size: 1.65rem;
   }
+
+  .campo {
+    gap: 0.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .ajuda {
+    line-height: 1.35;
+  }
 }
 
 @media (min-width: 900px) {
