@@ -183,6 +183,12 @@ a:hover {
   text-decoration: none;
 }
 
+a.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 a.marca:hover,
 a.marca:focus-visible {
   text-decoration: underline;
