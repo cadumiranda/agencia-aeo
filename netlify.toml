@@ -1,0 +1,14 @@
+# Site estático, sem build e sem deploy automático.
+# A landing se chama auditoria-aeo.html, então a raiz do domínio
+# precisa deste redirecionamento para não abrir em branco.
+# O formulário envia para /obrigado (pretty URL de obrigado.html,
+# caminho que o Netlify Forms espera). Não reescrevemos /obrigado
+# aqui para não interceptar o POST do formulário.
+
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/auditoria-aeo.html"
+  status = 301
