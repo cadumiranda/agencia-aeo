@@ -578,6 +578,11 @@ a.acao:focus-visible {
     font-size: 1.65rem;
   }
 
+  .topo nav a,
+  .acao {
+    font-size: 0.9rem;
+  }
+
   .campo {
     gap: 0.15rem;
     margin-bottom: 0.5rem;
